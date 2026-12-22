@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seven Lanterns</title>
+  <meta name="description" content="A first-person winter game. Carry one flame through a dark village and light seven lanterns.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1428'/%3E%3Cpath d='M16 5c5 6 7 9 7 14a7 7 0 0 1-14 0c0-3 2-5 4-8 0 3 1 4 2 5 2-3 2-7 1-11z' fill='%23ffa347'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <canvas id="view" tabindex="-1" aria-label="The game"></canvas>
+
+  <div id="hud" aria-hidden="false">
+    <div id="compass" aria-hidden="true"></div>
+    <div id="tip"><kbd>E</kbd><span></span></div>
+    <div id="foot">
+      <div id="flame" role="meter" aria-label="Flame" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div>
+      <div id="pips" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"><h2></h2><p></p></div>
+
+  <main id="menu" class="screen on">
+    <div class="copy">
+      <h1>Seven Lanterns</h1>
+      <p>Every light in the village has gone out. You have the last flame. Carry it to seven lanterns, then to the great tree in the square.</p>
+      <div class="row"><button data-act="play">Play</button><button class="quiet" data-act="mute" aria-pressed="true">Sound on</button></div>
+      <p class="touch">This game needs a keyboard and a mouse.</p>
+      <dl>
+        <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Walk</dd></div>
+        <div><dt>Mouse</dt><dd>Look</dd></div>
+        <div><dt><kbd>E</kbd> or click</dt><dd>Hold to light</dd></div>
+        <div><dt><kbd>Q</kbd> or right click</dt><dd>Hold to shelter the flame</dd></div>
+        <div><dt><kbd>Shift</kbd></dt><dd>Run, but it burns faster</dd></div>
+      </dl>
+    </div>
+  </main>
+
+  <section id="pause" class="screen">
+    <div class="copy">
+      <h1>Paused</h1>
+      <div class="row"><button data-act="resume">Keep walking</button><button class="quiet" data-act="mute" aria-pressed="true">Sound on</button><button class="quiet" data-act="quit">Leave the village</button></div>
+      <p class="small"><kbd>E</kbd> light &nbsp; <kbd>Q</kbd> shelter &nbsp; <kbd>Shift</kbd> run &nbsp; <kbd>M</kbd> sound</p>
+    </div>
+  </section>
+
+  <section id="win" class="screen">
+    <div class="copy">
+      <h1>The village is awake</h1>
+      <table>
+        <tr><th scope="row">Your walk took</th><td id="w-time"></td></tr>
+        <tr><th scope="row">Distance</th><td id="w-walk"></td></tr>
+        <tr><th scope="row">The flame went out</th><td id="w-out"></td></tr>
+      </table>
+      <div class="row"><button data-act="again">Walk again</button><button class="quiet" data-act="quit">Back to the start</button></div>
+    </div>
+  </section>
+
+  <div id="loading">Lighting the brazier</div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
