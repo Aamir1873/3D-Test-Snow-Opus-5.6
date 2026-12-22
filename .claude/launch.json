@@ -1,6 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "seven-lanterns", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 5188 }
+    { "name": "seven-lanterns", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--strictPort"], "port": 5188 }
   ]
 }
